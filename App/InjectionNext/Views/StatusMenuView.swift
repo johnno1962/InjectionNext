@@ -99,7 +99,8 @@ struct StatusMenuView: View {
                 Button("Last Injected") {
                     AppDelegate.ui.prepareSource(NSMenuItem())
                 }
-                .disabled(NextCompiler.lastSource == nil)
+                .disabled(config.injectionState != .error &&
+                          NextCompiler.lastSource == nil)
                 .help("Prepare the last injected file for SwiftUI previews")
 
                 Button("Prepare Project") {
